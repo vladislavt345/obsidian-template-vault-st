@@ -1,0 +1,209 @@
+/* ===== SMART ADAPTIVE COLUMNS CSS =====
+ * Оптимизированная версия для создания адаптивных колонок в Obsidian
+ * ======================================= */
+
+/* --- ОСНОВНЫЕ НАСТРОЙКИ --- */
+
+/* Базовый контейнер для заметки */
+.column_style.smart-adaptive-columns .markdown-preview-view {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- ГЛАВНЫЙ MULTI-COLUMN КОНТЕЙНЕР --- */
+
+.column_style.smart-adaptive-columns div[data-callout="multi-column"].callout {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: flex-start;
+    overflow: visible !important;
+    position: relative;
+}
+
+/* Область содержимого главного callout */
+.column_style.smart-adaptive-columns div[data-callout="multi-column"] > .callout-content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: flex-start;
+    overflow: visible !important;
+    position: relative;
+}
+
+/* --- ВЛОЖЕННЫЕ CALLOUT-БЛОКИ --- */
+
+.column_style.smart-adaptive-columns div[data-callout="multi-column"] > .callout-content > div.callout {
+    /* Размеры по содержимому */
+    flex: 0 0 auto;
+    width: fit-content;
+    height: fit-content;
+    min-width: 0;
+    
+    /* Убираем стандартные стили callout */
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    
+    /* Центрирование содержимого */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: visible !important;
+    position: relative;
+}
+
+/* Скрываем заголовки вложенных callout-блоков */
+.column_style.smart-adaptive-columns div[data-callout="multi-column"] > .callout-content > div.callout > .callout-title {
+    display: none !important;
+}
+
+/* --- НАСТРОЙКИ ДЛЯ DATAVIEW --- */
+
+.column_style.smart-adaptive-columns .block-language-dataview,
+.column_style.smart-adaptive-columns .block-language-dataviewjs {
+    overflow: visible !important;
+    position: relative !important;
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* Убираем рамку при наведении на dataview блоки */
+.column_style.smart-adaptive-columns .block-language-dataview:hover,
+.column_style.smart-adaptive-columns .block-language-dataviewjs:hover {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: none !important;
+}
+
+/* --- ОТКЛЮЧЕНИЕ HOVER-ЭФФЕКТОВ --- */
+
+/* Базовые стили для встроенных заметок */
+.column_style.smart-adaptive-columns .markdown-embed,
+.column_style.smart-adaptive-columns .internal-embed,
+.column_style.smart-adaptive-columns .markdown-embed-content,
+.column_style.smart-adaptive-columns .file-embed {
+    /* Отключаем анимации и переходы */
+    transition: none !important;
+    animation: none !important;
+    
+    /* Фиксируем размеры */
+    width: fit-content !important;
+    height: fit-content !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    
+    /* Стабилизируем layout */
+    contain: style !important;
+    will-change: auto !important;
+}
+
+/* Отключаем эффекты при наведении и фокусе */
+.column_style.smart-adaptive-columns .markdown-embed:hover,
+.column_style.smart-adaptive-columns .internal-embed:hover,
+.column_style.smart-adaptive-columns .markdown-embed-content:hover,
+.column_style.smart-adaptive-columns .file-embed:hover,
+.column_style.smart-adaptive-columns .markdown-embed:focus,
+.column_style.smart-adaptive-columns .internal-embed:focus,
+.column_style.smart-adaptive-columns .markdown-embed-content:focus,
+.column_style.smart-adaptive-columns .file-embed:focus {
+    transform: none !important;
+    scale: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    background: none !important;
+    z-index: auto !important;
+}
+
+/* Отключаем встроенные CSS-переменные Obsidian для hover-эффектов */
+.column_style.smart-adaptive-columns .markdown-embed {
+    --embed-hover-scale: 1 !important;
+    --embed-hover-shadow: none !important;
+    --embed-hover-border: none !important;
+}
+
+/* Специфические селекторы для содержимого заметок */
+.column_style .markdown-embed-content,
+.column_style .internal-embed .markdown-preview-view,
+.column_style .internal-embed .markdown-reading-view {
+    border-right: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    overflow: hidden !important;
+    scrollbar-width: none !important;
+}
+
+/* Отключаем системные hover-эффекты Obsidian */
+.column_style.smart-adaptive-columns .is-loaded:hover,
+.column_style.smart-adaptive-columns .markdown-embed.is-loaded:hover,
+.column_style.smart-adaptive-columns .internal-embed.is-loaded:hover,
+.column_style.smart-adaptive-columns .markdown-embed-link:hover {
+    transform: none !important;
+    scale: none !important;
+    box-shadow: none !important;
+    z-index: auto !important;
+    background: none !important;
+}
+
+/* Отключаем все анимации и переходы в колонках */
+.column_style.smart-adaptive-columns .markdown-embed *,
+.column_style.smart-adaptive-columns .internal-embed * {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Убираем псевдоэлементы при наведении */
+.column_style.smart-adaptive-columns .markdown-embed:hover::before,
+.column_style.smart-adaptive-columns .markdown-embed:hover::after,
+.column_style.smart-adaptive-columns .internal-embed:hover::before,
+.column_style.smart-adaptive-columns .internal-embed:hover::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* --- СКРЫТИЕ ЗАГОЛОВКОВ --- */
+
+.column_style.smart-adaptive-columns .callout-title,
+.column_style.smart-adaptive-columns .markdown-embed-title,
+.column_style.smart-adaptive-columns .markdown-embed-link {
+    display: none !important;
+}
+
+/* --- ОПЦИОНАЛЬНЫЙ HOVER-ЭФФЕКТ --- */
+/* Раскомментируйте для добавления тонкой подсветки при наведении */
+
+.column_style.smart-adaptive-columns div[data-callout="multi-column"] > .callout-content > div.callout:hover .internal-embed,
+.column_style.smart-adaptive-columns div[data-callout="multi-column"] > .callout-content > div.callout:hover .markdown-embed {
+    border: 1px solid var(--interactive-accent) !important;
+    box-shadow: 0 0 5px rgb(var(--interactive-accent-rgb)), 0 0 10px rgb(var(--interactive-accent-rgb)) !important;
+}
